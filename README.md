@@ -1,6 +1,6 @@
 # k-search-rerank
 
-K0715 · 多信号重排 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0715 · 多信号重排 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多信号重排器，校验三路权重(相关性/新鲜度/热度)非负且和为 100，计算加权综合分并选出最优文档。
 
@@ -11,7 +11,7 @@ K0715 · 多信号重排 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_rerank;`：
 
 ```sh
-k add kense-labs/k-search-rerank --version "^0.1.0"
+k add kense-labs/k-search-rerank --version "^0.1.1"
 k lock
 k audit
 ```
