@@ -11,5 +11,8 @@ fn main() {
     let bad = search_rerank::rerank(rel[..], fre[..], pop[..], 2, 50, 20, 10);
     assert(!bad.ok && bad.rc == 1);
     assert(search_rerank::rerank_diagnostic(bad.rc) == "signal weights must be non-negative and sum to 100");
+    // edge coverage
+    let inv = search_rerank::rerank(rel[..], fre[..], pop[..], 0, 40, 50, 10);
+    assert(!inv.ok && inv.rc == 1);
     print("E2E OK");
 }
