@@ -1,7 +1,7 @@
 namespace search_rerank;
 
 import std;
-import .internal.core;
+import .internal.search_rerank_core;
 
 struct RerankResult {
     ok:           bool = false,
@@ -23,9 +23,9 @@ fn rerank(rel: const i64[:], fresh: const i64[:], pop: const i64[:], n: i64, w_r
         return RerankResult { ok: false, rc: 1, winner_idx: -1, winner_score: 0 };
     }
     var best_i: i64 = 0;
-    var best_s = core::blend(rel[0], fresh[0], pop[0], w_rel, w_fresh, w_pop);
+    var best_s = search_rerank_core::blend(rel[0], fresh[0], pop[0], w_rel, w_fresh, w_pop);
     for i in 1..n {
-        let sc = core::blend(rel[i], fresh[i], pop[i], w_rel, w_fresh, w_pop);
+        let sc = search_rerank_core::blend(rel[i], fresh[i], pop[i], w_rel, w_fresh, w_pop);
         if sc > best_s {
             best_s = sc;
             best_i = i;

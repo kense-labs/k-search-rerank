@@ -1,4 +1,4 @@
-namespace core;
+namespace search_rerank_core;
 
 import std;
 
