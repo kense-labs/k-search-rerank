@@ -10,12 +10,12 @@ struct RerankResult {
     winner_score: i64  = 0,
 }
 
-fn rerank_diagnostic(rc: i64) -> const u8[:] {
+inline fn rerank_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "signal weights must be non-negative and sum to 100";
 }
 
-fn rerank(rel: const i64[:], fresh: const i64[:], pop: const i64[:], n: i64, w_rel: i64, w_fresh: i64, w_pop: i64) -> RerankResult {
+inline fn rerank(rel: const i64[:], fresh: const i64[:], pop: const i64[:], n: i64, w_rel: i64, w_fresh: i64, w_pop: i64) -> RerankResult {
     if n <= 0 || n > rel.len || n > fresh.len || n > pop.len {
         return RerankResult { ok: false, rc: 1, winner_idx: -1, winner_score: 0 };
     }
